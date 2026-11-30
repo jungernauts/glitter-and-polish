@@ -50,7 +50,7 @@ async function readBody(req) {
     return Buffer.concat(chunks).toString("utf8");
 }
 
-export function bookingProxy(operation, env = process.env) {
+export function bookingProxy(operation, env = process.env, getPlatformHeaders) {
     return async (req, res) => {
         const method = operation === "requests" ? "POST" : "GET";
         if (req.method !== method) {
@@ -86,6 +86,7 @@ export function bookingProxy(operation, env = process.env) {
                     if (query.has(key)) url.searchParams.set(key, query.get(key));
                 }
             }
+            if (getPlatformHeaders) Object.assign(headers, await getPlatformHeaders());
             const response = await fetch(url, {
                 method, headers, body, redirect: "error", signal: AbortSignal.timeout(10_000),
             });

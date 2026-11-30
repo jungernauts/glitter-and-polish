@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:demo": "vite build --mode demo",
+    "start:demo": "node server/demo.js",
     "preview": "vite preview",
     "check": "node scripts/check-site.mjs"
   },
