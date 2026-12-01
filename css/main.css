@@ -1111,6 +1111,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     border-style: dashed;
 }
 .time-slot input:disabled + span { text-decoration: line-through; }
+.date-chip input:disabled + span strong { text-decoration: line-through; }
 .date-strip.has-error .date-chip > span,
 .time-slots.has-error .time-slot > span { border-color: #A3343F; }
 #date-error, #time-error { margin-top: 6px; }

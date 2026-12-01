@@ -82,7 +82,7 @@ export function bookingProxy(operation, env = process.env, getPlatformHeaders) {
             const url = serviceUrl(base, operation);
             if (operation === "availability") {
                 const query = new URL(req.url, "http://localhost").searchParams;
-                for (const key of ["date", "serviceIds", "technicianId"]) {
+                for (const key of ["date", "view", "serviceIds", "technicianId"]) {
                     if (query.has(key)) url.searchParams.set(key, query.get(key));
                 }
             }
