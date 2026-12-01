@@ -129,7 +129,11 @@ same-origin server endpoint.
 
 A customer may select a technician who performs every selected service or let Salon Studio
 assign any eligible staff member with a free slot. Times use the salon time zone. Shift edits,
-closures and existing appointments are reflected at the next availability refresh. A
+closures and existing appointments are reflected at the next availability refresh. The booking
+page uses the Salon Studio catalog for the public roster and sidebar hours. It refreshes the
+catalog and availability when the tab regains focus and periodically while visible. Selecting
+services or a technician checks the date strip with `availability?view=dates`; the individual
+date request still provides available times and works if the date strip check fails. A
 competing request can win after a time is shown, so the server rechecks it on submission.
 The browser keeps the same request reference key for an unchanged retry after a network
 failure. Staff handle group bookings by phone.

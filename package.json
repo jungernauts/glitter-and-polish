@@ -9,7 +9,7 @@
     "build:demo": "vite build --mode demo",
     "start:demo": "node server/demo.js",
     "preview": "vite preview",
-    "check": "node scripts/check-site.mjs"
+    "check": "node scripts/check-site.mjs && node --test scripts/test-booking-gateway.mjs"
   },
   "devDependencies": {
     "vite": "^7.2.4"
